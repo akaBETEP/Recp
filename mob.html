@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#00AAFF">
+<title>Подработка на Авито — старт с бонусом 5 000 ₽</title>
+<link rel="icon" type="image/svg+xml" href="https://proicons.com/icon/615478.svg">
+<style>
+:root{
+  --avito-blue:#00AAFF;
+  --avito-red:#FF6163;
+  --avito-green:#97CF26;
+  --avito-purple:#A169F7;
+  --white:#FFFFFF;
+  --bg-soft:#F7F8FA;
+  --text:#1A1A1A;
+  --text-muted:#6B7280;
+  --border:#E5E7EB;
+  --card-bg:#FFFFFF;
+  --radius:16px;
+  --shadow:0 4px 16px rgba(0,0,0,.06);
+  --shadow-hover:0 8px 24px rgba(0,170,255,.15);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:'Segoe UI',system-ui,Arial,sans-serif;background:var(--white);color:var(--text);line-height:1.6}
+img{max-width:100%;height:auto;display:block}
+button,input,select{font-family:inherit}
+.container{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;max-width:1080px;margin:0 auto;position:relative;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem}
+.logo img{height:28px;width:auto}
+.logo .sub{color:var(--avito-blue);font-weight:700}
+.nav-links{display:flex;gap:20px;font-size:.9rem}
+.nav-links a{color:var(--text-muted);text-decoration:none;transition:.2s}
+.nav-links a:hover{color:var(--avito-blue)}
+.nav-toggle{display:none;width:44px;height:44px;align-items:center;justify-content:center;background:var(--bg-soft);border:none;border-radius:10px;font-size:1.3rem;cursor:pointer;color:var(--text);flex-shrink:0}
+
+/* HERO */
+.hero{padding:64px 0 56px;background:
+  radial-gradient(700px 380px at 85% -10%,rgba(0,170,255,.18),transparent),
+  radial-gradient(500px 300px at 5% 110%,rgba(255,97,99,.12),transparent),var(--white)}
+.badge{display:inline-block;background:rgba(151,207,38,.15);color:#3d6b00;border:1px solid rgba(151,207,38,.5);padding:6px 14px;border-radius:999px;font-size:.85rem;font-weight:600;margin-bottom:18px}
+.hero h1{font-size:clamp(1.7rem,4.5vw,3rem);line-height:1.15;font-weight:800}
+.hero h1 span{background:linear-gradient(90deg,var(--avito-blue),var(--avito-green));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{margin:18px 0 28px;color:var(--text-muted);font-size:1.1rem;max-width:640px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:13px 28px;border-radius:12px;font-weight:700;font-size:1rem;text-decoration:none;transition:.25s;border:none;cursor:pointer;text-align:center;line-height:1.2}
+.btn-main{background:var(--avito-blue);color:#fff;box-shadow:0 6px 20px rgba(0,170,255,.3)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,170,255,.45)}
+.btn-green{background:var(--avito-green);color:#fff;box-shadow:0 6px 20px rgba(151,207,38,.3)}
+.btn-green:hover{transform:translateY(-2px)}
+.btn-copy{background:var(--bg-soft);color:var(--avito-blue);border:1.5px solid rgba(0,170,255,.3);font-size:.95rem;padding:12px 22px}
+.stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:44px}
+.stat b{font-size:1.7rem;color:var(--avito-blue);display:block}
+.stat span{color:var(--text-muted);font-size:.9rem}
+
+/* SECTIONS */
+section{padding:60px 0}
+section.alt{background:var(--bg-soft)}
+h2{font-size:clamp(1.4rem,3vw,2rem);font-weight:800;margin-bottom:10px}
+.section-sub{color:var(--text-muted);margin-bottom:36px;max-width:700px}
+.grid{display:grid;gap:20px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:26px;transition:.25s;box-shadow:var(--shadow)}
+.card:hover{transform:translateY(-4px);border-color:rgba(0,170,255,.35);box-shadow:var(--shadow-hover)}
+.card .ico{font-size:34px;margin-bottom:12px;display:block}
+.card h3{font-size:1.1rem;margin-bottom:8px}
+.card p{color:var(--text-muted);font-size:.95rem}
+
+/* STEPS */
+.step{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid var(--border)}
+.step:last-child{border-bottom:none}
+.step .num{flex-shrink:0;width:46px;height:46px;border-radius:50%;background:var(--avito-blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem}
+.step h3{font-size:1.08rem;margin-bottom:6px}
+.step p{color:var(--text-muted);font-size:.96rem}
+.step a{color:var(--avito-blue)}
+
+/* BONUS */
+.bonus{background:linear-gradient(160deg,rgba(0,170,255,.08),rgba(151,207,38,.08));border:1px solid rgba(0,170,255,.25)}
+.bonus .amount{font-size:2rem;font-weight:800;color:#B8860B}
+.note{font-size:.85rem;color:var(--text-muted);margin-top:6px}
+
+/* PROMO TIMER */
+.promo-timer{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(255,97,99,.1),rgba(0,170,255,.1));border:1px solid rgba(255,97,99,.3);border-radius:14px;padding:16px 22px;margin-bottom:28px}
+.promo-timer .label{font-weight:700;color:var(--avito-red);font-size:.98rem}
+.timer{display:flex;gap:10px}
+.timer div{background:#fff;border:1px solid var(--border);border-radius:10px;padding:6px 12px;text-align:center;min-width:58px}
+.timer b{display:block;font-size:1.3rem;color:var(--text);line-height:1.2}
+.timer span{font-size:.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px}
+
+/* CALCULATOR */
+.calc-card{background:var(--card-bg);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);padding:32px;display:grid;grid-template-columns:1.1fr 1fr;gap:36px}
+.calc-controls label{display:block;font-weight:600;margin-bottom:10px;font-size:.95rem}
+.calc-controls label b{color:var(--avito-blue);font-size:1.15rem}
+.calc-controls input[type=range]{width:100%;-webkit-appearance:none;height:8px;border-radius:6px;background:linear-gradient(90deg,var(--avito-blue),var(--avito-green));outline:none;margin-bottom:24px}
+.calc-controls input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid var(--avito-blue);cursor:pointer;box-shadow:0 2px 8px rgba(0,170,255,.4)}
+.calc-controls input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:4px solid var(--avito-blue);cursor:pointer}
+.calc-controls select{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:12px;font-size:16px;background:#fff;color:var(--text);cursor:pointer}
+.calc-controls select:focus{outline:none;border-color:var(--avito-blue)}
+.calc-result{background:var(--bg-soft);border-radius:16px;padding:24px;display:flex;flex-direction:column;justify-content:center}
+.calc-line{display:flex;justify-content:space-between;align-items:baseline;padding:9px 0;border-bottom:1px dashed var(--border);gap:12px}
+.calc-line:last-of-type{border-bottom:none}
+.calc-line span{color:var(--text-muted);font-size:.95rem}
+.calc-line b{font-size:1.15rem;color:var(--text);white-space:nowrap}
+.calc-line b.highlight{font-size:1.6rem;color:var(--avito-blue)}
+.calc-line.bonus-line b{color:#B8860B}
+
+/* APP MOCKUPS */
+.mockups{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px;justify-items:center}
+.phone{width:250px;max-width:100%;background:#111;border-radius:34px;padding:9px;box-shadow:0 14px 36px rgba(0,0,0,.18)}
+.phone-screen{background:#fff;border-radius:26px;padding:16px;min-height:400px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.phone-top{display:flex;justify-content:center;margin-bottom:14px}
+.phone-top span{width:70px;height:6px;background:#111;border-radius:6px;opacity:.15}
+.app-title{font-size:.78rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px}
+.app-card{border:1px solid var(--border);border-radius:14px;padding:14px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.app-price{font-size:1.5rem;font-weight:800;color:var(--text)}
+.app-name{font-weight:700;font-size:.95rem;margin:2px 0 6px}
+.app-meta{font-size:.78rem;color:var(--text-muted);margin-bottom:3px}
+.app-loc{font-size:.78rem;color:var(--avito-blue);margin-bottom:12px}
+.app-btn{background:var(--avito-blue);color:#fff;text-align:center;padding:10px;border-radius:10px;font-weight:700;font-size:.88rem}
+.app-pay{text-align:center;margin-top:auto}
+.app-pay .sum{font-size:2.2rem;font-weight:800;color:#1a8f3c;letter-spacing:-.5px}
+.app-pay .sub{font-size:.8rem;color:var(--text-muted);margin-bottom:14px}
+.app-pay .row{display:flex;justify-content:space-between;font-size:.82rem;padding:8px 0;border-top:1px solid var(--border);gap:8px}
+.app-pay .row span{color:var(--text-muted)}
+.app-pay .row b{color:var(--text);text-align:right}
+.app-check{width:56px;height:56px;border-radius:50%;background:rgba(151,207,38,.18);color:#3d6b00;display:flex;align-items:center;justify-content:center;font-size:1.8rem;margin:0 auto 12px}
+.app-tax{border:1px solid var(--border);border-radius:14px;padding:14px}
+.app-tax .partner{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)}
+.app-tax .partner:last-child{border-bottom:none}
+.app-tax .dot{width:34px;height:34px;border-radius:10px;background:var(--avito-blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700;flex-shrink:0}
+.app-tax .pname{font-size:.85rem;font-weight:600}
+.app-tax .pstatus{font-size:.72rem;color:#1a8f3c}
+.mock-caption{text-align:center;font-size:.85rem;color:var(--text-muted);margin-top:16px;max-width:250px}
+
+/* REVIEWS */
+.review{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);transition:.25s}
+.review:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.review .stars{color:#FFB800;font-size:1rem;letter-spacing:2px;margin-bottom:12px}
+.review .text{color:var(--text);font-size:.95rem;margin-bottom:16px}
+.review .who{display:flex;align-items:center;gap:12px}
+.review .avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--avito-blue),var(--avito-purple));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;flex-shrink:0}
+.review .who b{font-size:.92rem;display:block}
+.review .who span{font-size:.8rem;color:var(--text-muted)}
+
+/* SECURITY */
+.security{background:linear-gradient(160deg,rgba(255,97,99,.07),rgba(255,201,77,.07));border:1px solid rgba(255,97,99,.25)}
+.sec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:16px}
+.sec-item{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.7);border-radius:12px;padding:14px}
+.sec-item .sec-ico{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--avito-red);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem}
+.sec-item b{font-size:.92rem;display:block;margin-bottom:2px}
+.sec-item span{font-size:.84rem;color:var(--text-muted)}
+
+/* ACCORDION */
+.acc{border:1px solid var(--border);border-radius:12px;margin-bottom:12px;background:var(--card-bg);overflow:hidden;box-shadow:var(--shadow)}
+.acc summary{padding:18px 22px;cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:'+';font-size:1.4rem;color:var(--avito-blue);transition:.2s;flex-shrink:0}
+.acc[open] summary::after{transform:rotate(45deg)}
+.acc .body{padding:0 22px 18px;color:var(--text-muted);font-size:.96rem}
+
+/* RULES */
+.rules li{margin:10px 0;padding-left:34px;position:relative;color:var(--text)}
+.rules li::before{content:'✓';position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:rgba(151,207,38,.2);color:#3d6b00;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700}
+.rules.warn li::before{content:'!';background:rgba(255,97,99,.15);color:var(--avito-red)}
+
+/* TABLE */
+.smeny-table{width:100%;border-collapse:collapse;margin-top:18px}
+.smeny-table th,.smeny-table td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--border);font-size:.95rem}
+.smeny-table th{color:var(--avito-blue);font-weight:700}
+.smeny-table td b{color:#3d6b00}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,rgba(0,170,255,.12),rgba(255,97,99,.08));border:1px solid rgba(0,170,255,.3);border-radius:20px;padding:44px 34px;text-align:center}
+.cta h2{margin-bottom:12px}
+.cta p{color:var(--text-muted);margin-bottom:26px}
+.cta-actions{display:flex;flex-direction:column;gap:10px;max-width:420px;margin:0 auto}
+.cta-actions .btn{width:100%}
+
+/* FOOTER */
+footer{padding:44px 0 60px;border-top:1px solid var(--border);color:var(--text-muted);font-size:.9rem}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(20px);transition:.6s ease}
+.reveal.show{opacity:1;transform:none}
+
+/* STICKY MOBILE CTA */
+.mobile-cta{display:none;position:fixed;bottom:0;left:0;right:0;z-index:200;background:#fff;border-top:1px solid var(--border);padding:10px 16px;padding-bottom:calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.08);gap:10px;align-items:center}
+.mobile-cta .btn{flex:1;padding:13px;font-size:.95rem}
+.mobile-wa{width:48px;height:48px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#25D366;color:#fff;border-radius:12px;font-size:1.3rem;text-decoration:none}
+
+/* COPY OK */
+.copy-ok{color:#3d6b00}
+
+/* ================ MOBILE ================ */
+@media(max-width:860px){
+  .nav-links{
+    display:none;
+    position:absolute;
+    top:100%;left:0;right:0;
+    background:#fff;
+    flex-direction:column;
+    padding:6px 20px 10px;
+    border-bottom:1px solid var(--border);
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+    gap:0;
+    z-index:99;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{
+    padding:14px 4px;
+    border-bottom:1px solid var(--border);
+    font-size:1rem;
+    color:var(--text);
+    min-height:48px;
+    display:flex;
+    align-items:center;
+  }
+  .nav-links a:last-child{border-bottom:none}
+  .nav-toggle{display:flex}
+  .nav-in > .btn-main{display:none}
+  .mobile-cta{display:flex}
+  body{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+}
+
+@media(max-width:760px){
+  section{padding:44px 0}
+  .section-sub{margin-bottom:26px}
+  .calc-card{grid-template-columns:1fr;gap:24px;padding:22px}
+  .calc-controls input[type=range]::-webkit-slider-thumb{width:32px;height:32px;border-width:5px}
+  .calc-controls input[type=range]::-moz-range-thumb{width:32px;height:32px;border-width:5px}
+  .calc-line b.highlight{font-size:1.5rem}
+
+  /* Карусель макетов */
+  .mockups{
+    display:flex;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    gap:16px;
+    margin:0 -20px;
+    padding:8px 20px 16px;
+    scrollbar-width:none;
+    justify-items:unset;
+  }
+  .mockups::-webkit-scrollbar{display:none}
+  .mockups > div{flex:0 0 82%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center}
+  .phone{width:100%;max-width:260px}
+  .mock-caption{max-width:100%;font-size:.8rem}
+
+  /* Карусель отзывов */
+  #reviews .grid{
+    display:flex;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    gap:16px;
+    margin:0 -20px;
+    padding:8px 20px 16px;
+    scrollbar-width:none;
+  }
+  #reviews .grid::-webkit-scrollbar{display:none}
+  #reviews .review{flex:0 0 85%;scroll-snap-align:start}
+}
+
+@media(max-width:640px){
+  h2{font-size:1.4rem}
+  .section-sub{font-size:.95rem}
+  .card{padding:20px}
+  .cta{padding:32px 22px}
+  .acc summary{padding:16px 18px;font-size:.96rem}
+  .acc .body{padding:0 18px 16px;font-size:.92rem}
+
+  /* Таблица → карточки */
+  .smeny-table{display:block;margin-top:0}
+  .smeny-table thead{display:none}
+  .smeny-table tbody{display:block}
+  .smeny-table tr{
+    display:block;
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:16px;
+    margin-bottom:12px;
+    box-shadow:var(--shadow);
+  }
+  .smeny-table td{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:6px 0;
+    border:none;
+    font-size:.92rem;
+    gap:12px;
+  }
+  .smeny-table td::before{
+    content:attr(data-label);
+    color:var(--text-muted);
+    font-weight:600;
+    font-size:.82rem;
+    flex-shrink:0;
+  }
+  .smeny-table td:first-child{
+    font-size:1.05rem;
+    font-weight:700;
+    color:var(--avito-blue);
+    border-bottom:1px solid var(--border);
+    padding:0 0 10px;
+    margin-bottom:8px;
+    justify-content:flex-start;
+  }
+  .smeny-table td:first-child::before{display:none}
+  .smeny-table td b{color:#1a8f3c;font-weight:700}
+
+  /* Hero */
+  .hero{padding:40px 0 36px}
+  .hero h1{font-size:clamp(1.55rem,7vw,2.2rem)}
+  .hero p.sub{font-size:1rem;margin:14px 0 22px}
+  .hero-actions{flex-direction:column;gap:10px}
+  .hero-actions .btn{width:100%}
+
+  /* Статистика 2×2 */
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+  .stat b{font-size:1.35rem}
+  .stat span{font-size:.8rem;line-height:1.35;display:block;margin-top:2px}
+
+  /* CTA */
+  .cta p{font-size:.95rem}
+}
+
+@media(max-width:520px){
+  .step{padding:16px 0;gap:14px}
+  .step .num{width:38px;height:38px;font-size:1rem}
+  .step h3{font-size:1rem}
+  .step p{font-size:.9rem}
+
+  .promo-timer{padding:12px 14px;gap:10px;flex-direction:column;align-items:stretch}
+  .promo-timer .label{font-size:.85rem;text-align:center}
+  .timer{width:100%;justify-content:space-between;gap:6px}
+  .timer div{flex:1;padding:6px 4px;min-width:0}
+  .timer b{font-size:1.1rem}
+  .timer span{font-size:.6rem}
+
+  .sec-grid{grid-template-columns:1fr}
+  .sec-item{padding:12px}
+
+  .bonus .amount{font-size:1.7rem}
+}
+
+/* Отключаем hover-«залипания» на тач-устройствах */
+@media(hover:none){
+  .card:hover,.review:hover{transform:none;box-shadow:var(--shadow)}
+  .btn-main:hover,.btn-green:hover{transform:none}
+}
+
+/* Доступность: уважаем настройки анимаций */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <div class="logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a1/Avito_logo.svg" alt="Avito">
+      <span class="sub">Подработка</span>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="#start">Как начать</a>
+      <a href="#bonus">Бонусы</a>
+      <a href="#smeny">Смены</a>
+      <a href="#calc">Калькулятор</a>
+      <a href="#samoz">Самозанятость</a>
+      <a href="#medbook">Медкнижка</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#contacts">Контакты</a>
+    </div>
+    <a class="btn btn-main" style="padding:10px 20px;font-size:.9rem" href="https://www.avito.ru/referral-landing?refCode=H6f6_3o4If69" target="_blank" rel="noopener">Зарегистрироваться</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="navLinks">☰</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <span class="badge">🔥 Официальный сервис смен внутри Авито</span>
+    <h1>Зарабатывай на сменах<br>и получи <span>до 10 000 ₽ бонусами</span></h1>
+    <p class="sub">Авито Подработка — смены без собеседований и резюме: сборка заказов, торговый зал, склад, кухня, доставка. Выплаты на карту через СБП за 24–48 часов.</p>
+    <div class="hero-actions">
+      <a class="btn btn-main" href="https://www.avito.ru/referral-landing?refCode=H6f6_3o4If69" target="_blank" rel="noopener">Встать на смену →</a>
+      <button class="btn btn-copy" onclick="copyLink(this)">📋 Скопировать ссылку</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>3 500 ₽</b><span>средний доход за смену</span></div>
+      <div class="stat"><b>24–48 ч</b><span>срок выплаты после смены</span></div>
+      <div class="stat"><b>10 000 ₽</b><span>реферальный бонус</span></div>
+      <div class="stat"><b>18+</b><span>можно брать смены с 18 лет</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="start" class="alt">
+  <div class="container">
+    <h2>Как начать за 15 минут</h2>
+    <p class="section-sub">Никаких собеседований и стажировок. Пять шагов — и первая смена уже в вашем расписании.</p>
+    <div class="reveal">
+      <div class="step"><div class="num">1</div><div><h3>Зарегистрируйтесь по ссылке</h3><p>Откройте <a href="https://www.avito.ru/referral-landing?refCode=H6f6_3o4If69" target="_blank" rel="noopener">пригласительную ссылку</a> и создайте аккаунт на Авито. Подтвердите данные через Госуслуги — это нужно для проверки личности и официальных выплат.</p></div></div>
+      <div class="step"><div class="num">2</div><div><h3>Оформите самозанятость</h3><p>Через приложение «Мой налог» статус присваивается за 10–15 минут (инструкция ниже 👇). Без самозанятости смены недоступны — выплаты идут официально.</p></div></div>
+      <div class="step"><div class="num">3</div><div><h3>Подключите «Мой налог» к Авито Подработке</h3><p>В «Мой налог» откройте «Прочее» → «Партнёры» → подключите «Авито Подработку». Чеки за смены будут формироваться автоматически.</p></div></div>
+      <div class="step"><div class="num">4</div><div><h3>Укажите данные для выплат</h3><p>В личном кабинете выберите получение денег через СБП по номеру телефона (номер должен быть ваш). Сделайте это до записи на первую смену.</p></div></div>
+      <div class="step"><div class="num">5</div><div><h3>Выберите смену и выйдите</h3><p>В приложении Авито: «Профиль» → «Работа и подработка» → «Подработка». Выберите точку рядом с домом и запишитесь. После смены — отметка, подтверждение заказчиком и деньги.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="bonus">
+  <div class="container">
+    <h2>Что вы получаете по моей ссылке</h2>
+    <p class="section-sub">Условия акций периодически обновляются — точные суммы и сроки всегда смотрите в приложении.</p>
+
+    <div class="promo-timer reveal">
+      <span class="label">⏰ До конца акции осталось:</span>
+      <div class="timer" id="timer">
+        <div><b id="t-days">00</b><span>дней</span></div>
+        <div><b id="t-hours">00</b><span>часов</span></div>
+        <div><b id="t-mins">00</b><span>минут</span></div>
+        <div><b id="t-secs">00</b><span>секунд</span></div>
+      </div>
+    </div>
+
+    <div class="grid g3 reveal">
+      <div class="card bonus">
+        <span class="ico">🎁</span>
+        <h3>Гарантия 5 000 ₽ за первую смену</h3>
+        <div class="amount">5 000 ₽</div>
+        <p>Завершите первую смену от 6 часов (без перерыва) в Москве или области — оплата от заказчика плюс бонус от Авито составят не менее 5 000 ₽ (до удержания налога). Выплата — в течение 3 дней после подтверждения.</p>
+      </div>
+      <div class="card bonus">
+        <span class="ico">🤝</span>
+        <h3>Бонус за друга</h3>
+        <div class="amount">+ 5 000 ₽</div>
+        <p>Если ваш друг зарегистрировался по вашей ссылке и завершает первую смену в течение 30 дней — ещё 5 000 ₽ на карту.</p>
+      </div>
+      <div class="card bonus">
+        <span class="ico">💊</span>
+        <h3>Компенсация медкнижки</h3>
+        <div class="amount">до 3 000 ₽</div>
+        <p>Оформите медкнижку — Авито вернёт до 3 000 ₽ за её оформление или продление. Условия — в разделе «Личные данные» приложения.</p>
+      </div>
+    </div>
+    <p class="note">⚠️ Бонусы и суммы привязаны к конкретным акциям и регионам. Перед регистрацией сверьте актуальные условия на странице пригласительной ссылки и в приложении.</p>
+  </div>
+</section>
+
+<section id="smeny" class="alt">
+  <div class="container">
+    <h2>Какие смены можно взять</h2>
+    <p class="section-sub">Сумму заказчик назначает сам — точная цифра всегда видна в карточке смены.</p>
+    <div class="reveal">
+      <table class="smeny-table">
+        <thead>
+          <tr><th>Смена</th><th>Что делать</th><th>Ориентир по оплате</th><th>Медкнижка</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Смена">Сборка и упаковка заказов</td>
+            <td data-label="Что делать">Собирать онлайн-заказы в прикассовой зоне</td>
+            <td data-label="Оплата"><b>~2 000–3 900 ₽</b> / 9 ч</td>
+            <td data-label="Медкнижка">чаще нужна</td>
+          </tr>
+          <tr>
+            <td data-label="Смена">Помощь в торговом зале</td>
+            <td data-label="Что делать">Выкладка товара, ценники, сроки годности</td>
+            <td data-label="Оплата"><b>~2 000–3 300 ₽</b> / 9–12 ч</td>
+            <td data-label="Медкнижка">бывает не нужна</td>
+          </tr>
+          <tr>
+            <td data-label="Смена">Кухня и общепит</td>
+            <td data-label="Что делать">Помощь на кухне, мойка посуды, уборка зала</td>
+            <td data-label="Оплата"><b>~2 500–4 900 ₽</b> / 8–11 ч</td>
+            <td data-label="Медкнижка">нужна</td>
+          </tr>
+          <tr>
+            <td data-label="Смена">Доставка заказов</td>
+            <td data-label="Что делать">Забирать и доставлять заказы (радиус до 5 км)</td>
+            <td data-label="Оплата"><b>до ~5 800 ₽</b> / 9 ч, сдельно</td>
+            <td data-label="Медкнижка">обычно не нужна</td>
+          </tr>
+          <tr>
+            <td data-label="Смена">Склад и разгрузка</td>
+            <td data-label="Что делать">Разгрузка машин, перемещение товара</td>
+            <td data-label="Оплата"><b>~2 500–4 000 ₽</b> / смена</td>
+            <td data-label="Медкнижка">по условиям</td>
+          </tr>
+          <tr>
+            <td data-label="Смена">Профильные роли</td>
+            <td data-label="Что делать">Консультант, товаровед, тайный покупатель</td>
+            <td data-label="Оплата"><b>~4 900–6 200 ₽</b> / смена</td>
+            <td data-label="Медкнижка">по условиям</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">💰 В среднем за смену выходило около 3 500–5 600 ₽. Есть почасовая и сдельная оплата. В ленте есть фильтр «Без медкнижки».</p>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="container">
+    <h2>Калькулятор дохода</h2>
+    <p class="section-sub">Прикиньте, сколько можно заработать за месяц — двигайте ползунок.</p>
+    <div class="calc-card reveal">
+      <div class="calc-controls">
+        <label for="calcShifts">Смен в неделю: <b id="calc-shifts-val">3</b></label>
+        <input type="range" id="calcShifts" min="1" max="7" value="3" step="1">
+        <label for="calcType">Тип смены:</label>
+        <select id="calcType">
+          <option value="2900">Сборка и упаковка (~2 900 ₽)</option>
+          <option value="2600">Торговый зал (~2 600 ₽)</option>
+          <option value="3500" selected>Средняя смена (~3 500 ₽)</option>
+          <option value="4500">Кухня и общепит (~4 500 ₽)</option>
+          <option value="5500">Профильные роли (~5 500 ₽)</option>
+        </select>
+      </div>
+      <div class="calc-result">
+        <div class="calc-line"><span>Смен в месяц</span><b id="calc-shifts-month">13</b></div>
+        <div class="calc-line"><span>Доход в месяц</span><b id="calc-month" class="highlight">45 500 ₽</b></div>
+        <div class="calc-line"><span>Доход за год</span><b id="calc-year">546 000 ₽</b></div>
+        <div class="calc-line bonus-line"><span>+ разовые бонусы на старте</span><b>до 10 000 ₽</b></div>
+        <p class="note">Расчёт примерный: 4,33 недели в месяце, до удержания налога. Точная сумма — в карточке каждой смены.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="container">
+    <h2>Как это выглядит в приложении</h2>
+    <p class="section-sub">Реальные экраны: карточка смены, зачисление денег и подключение партнёра в «Мой налог».</p>
+    <div class="mockups reveal">
+      <div>
+        <div class="phone"><div class="phone-screen">
+          <div class="phone-top"><span></span></div>
+          <div class="app-title">Подработка</div>
+          <div class="app-card">
+            <div class="app-price">3 900 ₽</div>
+            <div class="app-name">Сборка заказов</div>
+            <div class="app-meta">Сегодня · 09:00–18:00 · 9 ч</div>
+            <div class="app-meta">Самокат · супермаркет</div>
+            <div class="app-loc">📍 м. Тверская, 2,1 км</div>
+            <div class="app-btn">Записаться</div>
+          </div>
+        </div></div>
+        <p class="mock-caption">Карточка смены с суммой, временем и адресом</p>
+      </div>
+      <div>
+        <div class="phone"><div class="phone-screen">
+          <div class="phone-top"><span></span></div>
+          <div class="app-title">Выплаты</div>
+          <div class="app-pay">
+            <div class="app-check">✓</div>
+            <div class="sum">+3 900 ₽</div>
+            <div class="sub">Зачислено через СБП</div>
+            <div class="row"><span>Смена</span><b>Сборка заказов</b></div>
+            <div class="row"><span>Дата</span><b>вчера, 18:00</b></div>
+            <div class="row"><span>Статус</span><b style="color:#1a8f3c">Зачислено</b></div>
+          </div>
+        </div></div>
+        <p class="mock-caption">Деньги приходят на карту через 24–48 часов</p>
+      </div>
+      <div>
+        <div class="phone"><div class="phone-screen">
+          <div class="phone-top"><span></span></div>
+          <div class="app-title">Мой налог · Партнёры</div>
+          <div class="app-tax">
+            <div class="partner">
+              <div class="dot">A</div>
+              <div><div class="pname">Авито Подработка</div><div class="pstatus">✓ Подключён</div></div>
+            </div>
+            <div class="partner">
+              <div class="dot" style="background:#A169F7">Я</div>
+              <div><div class="pname">Яндекс.Такси</div><div class="pstatus" style="color:#6B7280">не подключён</div></div>
+            </div>
+            <div class="partner">
+              <div class="dot" style="background:#FF6163">О</div>
+              <div><div class="pname">Ozon</div><div class="pstatus" style="color:#6B7280">не подключён</div></div>
+            </div>
+          </div>
+          <p style="font-size:.75rem;color:#6B7280;margin-top:14px;line-height:1.4">Чеки за смены формируются автоматически — вручную ничего выписывать не нужно.</p>
+        </div></div>
+        <p class="mock-caption">Подключение партнёра в «Мой налог»</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="samoz">
+  <div class="container">
+    <h2>Статус самозанятого: пошагово</h2>
+    <p class="section-sub">Самозанятость — обязательное условие. Регистрация бесплатная, онлайн. Налог: 4% с физлиц и 6% — с юрлиц. Лимит — 2,4 млн ₽ в год.</p>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+      <div class="card reveal">
+        <span class="ico">📱</span>
+        <h3>Способ 1 — приложение «Мой налог»</h3>
+        <ol style="margin:12px 0 0 20px;color:var(--text-muted);font-size:.95rem">
+          <li>Скачайте официальное приложение ФНС «Мой налог».</li>
+          <li>Нажмите «Стать самозанятым», дайте согласие на обработку данных.</li>
+          <li>Выберите способ: по паспорту, через Госуслуги или ЛК ФНС.</li>
+          <li>Подтвердите телефон кодом из СМС.</li>
+          <li>Укажите регион деятельности (не обязательно прописку).</li>
+          <li>Дождитесь ответа: обычно несколько минут, максимум до 6 рабочих дней.</li>
+        </ol>
+      </div>
+      <div class="card reveal">
+        <span class="ico">🏦</span>
+        <h3>Способ 2 — Госуслуги или банк</h3>
+        <ol style="margin:12px 0 0 20px;color:var(--text-muted);font-size:.95rem">
+          <li>На Госуслугах: «Регистрация в качестве самозанятого» — данные подтянутся автоматически.</li>
+          <li>Через банк: в приложениях Сбера, Т-Банка, ВТБ, Альфы есть сервис «Самозанятость».</li>
+          <li>После регистрации поставьте «Мой налог» — чеки и налог считают там.</li>
+        </ol>
+        <p class="note" style="margin-top:12px">Итог: статус за день, пошлина — 0 ₽, бумаг собирать не нужно.</p>
+      </div>
+    </div>
+    <div class="card reveal" style="margin-top:20px">
+      <h3>💸 Как устроены выплаты</h3>
+      <p>После подтверждения смены заказчиком деньги приходят на счёт — обычно за 24–48 часов через СБП. Если заказчик отменил смену менее чем за 4 часа до начала — положена компенсация 500 ₽ (кнопка «Получить» на странице смены). Чеки формируются автоматически: Авито передаёт данные в «Мой налог» через партнёра.</p>
+      <p class="note">Если деньги не пришли: проверьте, что нажали «Получить» после расчёта, что партнёр подключён в «Мой налог» → «Прочее» → «Партнёры», и что номер СБП привязан к банку.</p>
+    </div>
+  </div>
+</section>
+
+<section id="medbook" class="alt">
+  <div class="container">
+    <h2>Медкнижка (ЛМК): как оформить</h2>
+    <p class="section-sub">Для большинства смен в торговле, общепите и на складе нужна медкнижка. Оформляется официально — «купить за час без анализов» нельзя.</p>
+    <div class="grid g3 reveal">
+      <div class="card"><span class="ico">🏥</span><h3>Где оформить</h3><p>В центрах гигиены и эпидемиологии Роспотребнадзора или лицензированных медцентрах с правом профосмотров. Нужны: паспорт, фото 3×4, для иногородних — справка о регистрации.</p></div>
+      <div class="card"><span class="ico">⏱️</span><h3>Срок и цена</h3><p>3–7 рабочих дней (быстрее в частных клиниках за доплату). Стоимость — примерно 2 000–5 000 ₽ в зависимости от набора врачей.</p></div>
+      <div class="card"><span class="ico">📄</span><h3>Электронный формат</h3><p>С 1 сентября 2025 года книжки выдаются в электронном виде и вносятся в реестр Роспотребнадзора. Бумажные действуют до заполнения.</p></div>
+    </div>
+    <div class="card bonus reveal" style="margin-top:20px">
+      <h3>💡 Лайфхак</h3>
+      <p>Авито возмещает до 3 000 ₽ за оформление медкнижки — загляните в «Личные данные» приложения. Пока книжка делается, берите смены «без медкнижки»: торговый зал или доставка.</p>
+    </div>
+  </div>
+</section>
+
+<section id="first">
+  <div class="container">
+    <h2>Первый выход на смену: правила</h2>
+    <p class="section-sub">Тут чаще всего «спотыкаются» новички. Прочитайте один раз — и смена засчитается без проблем.</p>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+      <div class="card reveal">
+        <h3>✅ Что сделать заранее</h3>
+        <ul class="rules">
+          <li>Прийти за 10–15 минут до начала, чтобы спокойно отметиться.</li>
+          <li>Отметить старт смены <b>в приложении</b> — без отметки смена может не засчитаться.</li>
+          <li>Одежда: закрытая обувь, аккуратный вид; для кухни — без украшений, волосы собрать.</li>
+          <li>Взять паспорт и заряженный телефон.</li>
+          <li>Прочитать задачи и правила смены в карточке.</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>⚠️ Чего нельзя делать</h3>
+        <ul class="rules warn">
+          <li>Опаздывать и уходить раньше без согласования — сумма выплаты уменьшится.</li>
+          <li>Отменять смену в последний момент — портит рейтинг и может лишить бонусов.</li>
+          <li>Игнорировать задачи: на почасовых сменах полную сумму платят, если задачи выполнены.</li>
+          <li>Просить «серые» доплаты на руки — сверхурочные оплачиваются, только если заказчик сообщил о них платформе.</li>
+          <li>Отменять правильные чеки в «Мой налог» — это нарушение закона.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card security reveal" style="margin-top:20px">
+      <h3>🛡️ Безопасность — 4 простых правила</h3>
+      <div class="sec-grid">
+        <div class="sec-item">
+          <div class="sec-ico">!</div>
+          <div><b>Не платите за трудоустройство</b><span>Доступ к сменам, «проверка» и бронирование — всегда бесплатно. Любые просьбы о переводе денег — мошенничество.</span></div>
+        </div>
+        <div class="sec-item">
+          <div class="sec-ico">!</div>
+          <div><b>Не сообщайте коды из СМС</b><span>Никому и никогда: ни «заказчику», ни «поддержке». Код — это ключ к вашему аккаунту и карте.</span></div>
+        </div>
+        <div class="sec-item">
+          <div class="sec-ico">!</div>
+          <div><b>Только внутри приложения Авито</b><span>Запись, переписка, отметки и выплаты — исключительно через платформу. Не уходите в сторонние мессенджеры для «оформления».</span></div>
+        </div>
+        <div class="sec-item">
+          <div class="sec-ico">✓</div>
+          <div><b>Заказчики проверены</b><span>Условия и оплата видны до записи. Если что-то смущает — пишите в поддержку Авито прямо из приложения.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" class="alt">
+  <div class="container">
+    <h2>Отзывы тех, кто уже вышел на смены</h2>
+    <p class="section-sub">Короткие истории из первых уст — без прикрас.</p>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+      <div class="review reveal">
+        <div class="stars">★★★★★</div>
+        <p class="text">«Первую смену взяла в пятницу вечером, в субботу уже вышла. 3 800 ₽ пришли на карту через день. Бонус 5 000 ₽ тоже зачислили — не пришлось ничего доказывать».</p>
+        <div class="who"><div class="avatar">М</div><div><b>Марина, 24</b><span>Москва · сборка заказов</span></div></div>
+      </div>
+      <div class="review reveal">
+        <div class="stars">★★★★★</div>
+        <p class="text">«Совмещаю с основной работой: беру только выходные. Самозанятость оформил за 15 минут в „Мой налог“, подключил Авито — чеки сами формируются, налог считает приложение».</p>
+        <div class="who"><div class="avatar">Д</div><div><b>Дмитрий, 31</b><span>Санкт-Петербург · торговый зал</span></div></div>
+      </div>
+      <div class="review reveal">
+        <div class="stars">★★★★★</div>
+        <p class="text">«Медкнижку сделала за неделю, Авито вернул почти 2 800 ₽. Никаких собеседований — просто записалась и вышла. Для студентки идеально: график подбираю под пары».</p>
+        <div class="who"><div class="avatar">А</div><div><b>Алина, 19</b><span>Казань · доставка и зал</span></div></div>
+      </div>
+      <div class="review reveal">
+        <div class="stars">★★★★☆</div>
+        <p class="text">«Первая смена засчиталась, деньги пришли через сутки. Один совет новичкам: про сверхурочные уточняйте сразу на месте, иначе продлённое время могут не оплатить».</p>
+        <div class="who"><div class="avatar">С</div><div><b>Сергей, 27</b><span>Екатеринбург · склад</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>Частые вопросы</h2>
+    <details class="acc"><summary>Сколько можно зарабатывать в месяц?</summary><div class="body">Зависит от количества смен. Средняя смена — 3 500–5 600 ₽. Брать можно хоть каждый день, хоть только по выходным. Прикиньте сумму в калькуляторе выше.</div></details>
+    <details class="acc"><summary>Нужен ли опыт или резюме?</summary><div class="body">Нет. Никаких собеседований: выбрали смену — записались — вышли. Требования (медкнижка, форма) указаны в карточке заранее.</div></details>
+    <details class="acc"><summary>Что, если у меня нет медкнижки?</summary><div class="body">Используйте фильтр «без медкнижки» — такие смены есть. Параллельно оформляйте ЛМК: часть расходов вернёт Авито (до 3 000 ₽).</div></details>
+    <details class="acc"><summary>Можно ли совмещать с работой или учёбой?</summary><div class="body">Да, это главный плюс формата: смены на вечер, выходные или разовые подработки рядом с домом.</div></details>
+    <details class="acc"><summary>Мне оплатят смену, если заказчик её отменил?</summary><div class="body">Да. Если заказчик отменил смену менее чем за 4 часа до начала — компенсация 500 ₽. На странице смены появится кнопка «Получить», деньги придут в течение 24 часов.</div></details>
+    <details class="acc"><summary>Платят ли за сверхурочные часы?</summary><div class="body">Только если заказчик сообщил о дополнительных часах платформе. Уточняйте доплату на месте, иначе продлённое время может не оплатиться.</div></details>
+  </div>
+</section>
+
+<section id="contacts" class="alt">
+  <div class="container">
+    <div class="cta reveal">
+      <h2>Готовы? Регистрируйтесь — и на смену! 🚀</h2>
+      <p>Зарегистрируйтесь по моей ссылке, оформите самозанятость — и первая смена с бонусом уже ждёт. Если что-то не получается, пишите — помогу на каждом шаге.</p>
+      <div class="cta-actions">
+        <a class="btn btn-main" href="https://www.avito.ru/referral-landing?refCode=H6f6_3o4If69" target="_blank" rel="noopener">Регистрация на Авито Подработку</a>
+        <a class="btn btn-green" href="https://wa.me/79771199584" target="_blank" rel="noopener">💬 WhatsApp: +7 977 119-95-84</a>
+      </div>
+      <p class="note" style="margin-top:18px">Пишите в WhatsApp, если нужна помощь с регистрацией, «Мой налог» или первой сменой.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a1/Avito_logo.svg" alt="Avito" height="24" style="margin-bottom:12px;opacity:.7">
+    <p>Сайт-одностраничник для друзей. Данные о бонусах, сроках выплат и ценах приведены по информации из открытых источников и могут меняться — сверяйте актуальные условия в приложении Авито и на странице акции.</p>
+    <p style="margin-top:8px">Страница не является официальным сайтом Авито. Контакты: WhatsApp <a style="color:var(--avito-blue)" href="https://wa.me/79771199584">+7 977 119-95-84</a></p>
+  </div>
+</footer>
+
+<div class="mobile-cta">
+  <a class="btn btn-main" href="https://www.avito.ru/referral-landing?refCode=H6f6_3o4If69" target="_blank" rel="noopener">Зарегистрироваться</a>
+  <a class="mobile-wa" href="https://wa.me/79771199584" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">💬</a>
+</div>
+
+<script>
+/* ====== HAMBURGER ====== */
+const navToggle = document.getElementById('navToggle');
+const navLinks  = document.getElementById('navLinks');
+if(navToggle && navLinks){
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+    navToggle.textContent = isOpen ? '✕' : '☰';
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.setAttribute('aria-label', 'Открыть меню');
+      navToggle.textContent = '☰';
+    });
+  });
+}
+
+/* ====== COPY LINK ====== */
+function copyLink(btn){
+  const url = 'https://www.avito.ru/referral-landing?refCode=H6f6_3o4If69';
+  const ok = () => {
+    if(!btn.dataset.orig) btn.dataset.orig = btn.textContent;
+    btn.textContent = '✅ Скопировано!';
+    btn.classList.add('copy-ok');
+    clearTimeout(btn._t);
+    btn._t = setTimeout(() => {
+      btn.textContent = btn.dataset.orig;
+      btn.classList.remove('copy-ok');
+    }, 2200);
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(ok).catch(() => fallbackCopy(url, ok));
+  } else {
+    fallbackCopy(url, ok);
+  }
+}
+function fallbackCopy(text, cb){
+  const t = document.createElement('textarea');
+  t.value = text;
+  t.style.position = 'fixed';
+  t.style.opacity = '0';
+  document.body.appendChild(t);
+  t.select();
+  try { document.execCommand('copy'); } catch(e){}
+  t.remove();
+  cb();
+}
+
+/* ====== REVEAL ON SCROLL ====== */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
+  });
+}, { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ====== TIMER ======
+   ⚠️ Замените дату на реальную дату окончания акции.
+   Если дата в прошлом — блок таймера автоматически скроется. */
+const PROMO_END = new Date('2026-12-31T23:59:59');
+const pad = n => String(n).padStart(2, '0');
+function tickTimer(){
+  const box = document.getElementById('timer');
+  if(!box) return;
+  const diff = PROMO_END - new Date();
+  if(diff <= 0){
+    const wrap = box.closest('.promo-timer');
+    if(wrap) wrap.style.display = 'none';
+    return;
+  }
+  const days  = Math.floor(diff / 86400000);
+  const hours = Math.floor(diff % 86400000 / 3600000);
+  const mins  = Math.floor(diff % 3600000 / 60000);
+  const secs  = Math.floor(diff % 60000 / 1000);
+  document.getElementById('t-days').textContent  = pad(days);
+  document.getElementById('t-hours').textContent = pad(hours);
+  document.getElementById('t-mins').textContent  = pad(mins);
+  document.getElementById('t-secs').textContent  = pad(secs);
+}
+tickTimer();
+setInterval(tickTimer, 1000);
+
+/* ====== CALCULATOR ====== */
+const calcShifts = document.getElementById('calcShifts');
+const calcType   = document.getElementById('calcType');
+const calcShiftsVal   = document.getElementById('calc-shifts-val');
+const calcShiftsMonth = document.getElementById('calc-shifts-month');
+const calcMonth = document.getElementById('calc-month');
+const calcYear  = document.getElementById('calc-year');
+
+const fmt = n => Math.round(n).toLocaleString('ru-RU') + ' ₽';
+
+function updateCalc(){
+  const shiftsPerWeek = +calcShifts.value;
+  const avgPay = +calcType.value;
+  const shiftsPerMonth = shiftsPerWeek * 4.33;
+  const monthIncome = shiftsPerMonth * avgPay;
+  const yearIncome  = monthIncome * 12;
+  calcShiftsVal.textContent   = shiftsPerWeek;
+  calcShiftsMonth.textContent = Math.round(shiftsPerMonth);
+  calcMonth.textContent = fmt(monthIncome);
+  calcYear.textContent  = fmt(yearIncome);
+}
+calcShifts.addEventListener('input', updateCalc);
+calcType.addEventListener('change', updateCalc);
+updateCalc();
+</script>
+</body>
+</html>
